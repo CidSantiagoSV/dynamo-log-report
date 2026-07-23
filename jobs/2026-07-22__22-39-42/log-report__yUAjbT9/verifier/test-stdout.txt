@@ -1,0 +1,87 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.14, pytest-8.3.5, pluggy-1.6.0 -- /usr/local/bin/python3.13
+cachedir: .pytest_cache
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collecting ... collected 4 items
+
+../tests/test_outputs.py::test_report_schema FAILED                      [ 25%]
+../tests/test_outputs.py::test_total_requests FAILED                     [ 50%]
+../tests/test_outputs.py::test_unique_ips FAILED                         [ 75%]
+../tests/test_outputs.py::test_top_path FAILED                           [100%]
+
+=================================== FAILURES ===================================
+______________________________ test_report_schema ______________________________
+
+    def test_report_schema():
+        """Criterion 1: report exists, is valid JSON, and has exactly the required keys."""
+>       report = load_report()
+
+/tests/test_outputs.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+>       assert REPORT_PATH.is_file(), f"{REPORT_PATH} does not exist"
+E       AssertionError: /app/report.json does not exist
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/app/report.json').is_file
+
+/tests/test_outputs.py:34: AssertionError
+_____________________________ test_total_requests ______________________________
+
+    def test_total_requests():
+        """Criterion 2: total_requests equals the non-empty access-log line count."""
+>       report = load_report()
+
+/tests/test_outputs.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+>       assert REPORT_PATH.is_file(), f"{REPORT_PATH} does not exist"
+E       AssertionError: /app/report.json does not exist
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/app/report.json').is_file
+
+/tests/test_outputs.py:34: AssertionError
+_______________________________ test_unique_ips ________________________________
+
+    def test_unique_ips():
+        """Criterion 3: unique_ips equals the distinct client-IP count."""
+>       report = load_report()
+
+/tests/test_outputs.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+>       assert REPORT_PATH.is_file(), f"{REPORT_PATH} does not exist"
+E       AssertionError: /app/report.json does not exist
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/app/report.json').is_file
+
+/tests/test_outputs.py:34: AssertionError
+________________________________ test_top_path _________________________________
+
+    def test_top_path():
+        """Criterion 4: top_path equals the most frequently requested URL path."""
+>       report = load_report()
+
+/tests/test_outputs.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def load_report():
+>       assert REPORT_PATH.is_file(), f"{REPORT_PATH} does not exist"
+E       AssertionError: /app/report.json does not exist
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/app/report.json').is_file
+
+/tests/test_outputs.py:34: AssertionError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_report_schema - AssertionError: /app/re...
+FAILED ../tests/test_outputs.py::test_total_requests - AssertionError: /app/r...
+FAILED ../tests/test_outputs.py::test_unique_ips - AssertionError: /app/repor...
+FAILED ../tests/test_outputs.py::test_top_path - AssertionError: /app/report....
+============================== 4 failed in 0.05s ===============================

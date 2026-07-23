@@ -1,0 +1,23 @@
+Skipping image OS validation for hb__582c298fdba7f08890ff3908a02206f8: docker inspect returned 1
+Collecting main service artifacts
+Failed to download artifact '/app/report.json' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "/home/cidvieira/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/trial/artifact_handler.py", line 330, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "/home/cidvieira/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1052, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "/home/cidvieira/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 1037, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "/home/cidvieira/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker_unix.py", line 185, in download_file
+    await self._env._run_docker_compose_command(
+    ...<2 lines>...
+    )
+  File "/home/cidvieira/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker.py", line 656, in _run_docker_compose_command
+    raise RuntimeError(
+    ...<5 lines>...
+    )
+RuntimeError: Docker compose command failed for environment log-report. Command: docker compose --project-name log-report__cvud9dj__env --project-directory /home/cidvieira/Desktop/Handshake/Dynamo/fix-task-broken/log-report/environment -f /tmp/tmp2_sawct5/log-report__cVUD9DJ__env-docker-compose-resources.json -f /home/cidvieira/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-build.yaml -f /tmp/tmpnay0jtvv/docker-compose-environment.json -f /tmp/tmpk9jukw6d/docker-compose-mounts.json -f /home/cidvieira/.local/share/uv/tools/harbor/lib/python3.13/site-packages/harbor/environments/docker/docker-compose-egress-control.yaml -f /tmp/tmpu3gy88x0/docker-compose-egress-control-services.json cp main:/app/report.json jobs/2026-07-22__22-25-54/log-report__cVUD9DJ/artifacts/app/report.json. Return code: 1. Stdout:  log-report__cvud9dj__env-main-1 Copying log-report__cvud9dj__env-main-1:/app/report.json to jobs/2026-07-22__22-25-54/log-report__cVUD9DJ/artifacts/app/report.json
+Error response from daemon: Could not find the file /app/report.json in container 7b053f2da1cee1c9110a405a1f50f3895735932f830bfc5d69cd0e09dfb210b4
+. Stderr: None. 

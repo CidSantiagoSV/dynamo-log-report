@@ -1,0 +1,32 @@
+artifacts = ["/app/report.json"]
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an Apache-style access log and write a JSON summary report to /app/report.json."
+
+[metadata]
+category = "data_processing_and_etl"
+subcategory = "text_processing"
+task_objective = ["transform", "generate"]
+artifact_type = ["text_or_log_file", "generated_output_artifact"]
+expert_time_estimate_hours = 0.3
+model_tested = "GPT-5.4"
+agent_tested = "Terminus-2"
+difficulty_explanation = "Requires parsing a standard Apache combined-log-format file and aggregating counts — straightforward string processing with no external dependencies."
+solution_explanation = "Read /app/access.log line by line, extract IP, status code, and request path, then write total_requests, unique_ips, and top_path to /app/report.json."
+verification_explanation = "The verifier loads /app/report.json and asserts total_requests matches line count, unique_ips is a positive integer, and top_path is a non-empty string."
+
+[verifier]
+timeout_sec = 120.0
+
+[agent]
+timeout_sec = 120.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+gpus = 0
+allow_internet = false
+mcp_servers = []
